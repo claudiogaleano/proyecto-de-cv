@@ -20,11 +20,23 @@ if (formulario) {
         formStatus.dataset.state = state;
     }
 
+    const config = window.CONTACT_CONFIG;
+    const isConfigured = Boolean(config && config.supabaseUrl && config.supabaseAnonKey);
+    const privacyNotice = formulario.querySelector(".contact-privacy");
+    privacyNotice.hidden = !isConfigured;
+
+    if (!isConfigured) {
+        submitButton.disabled = true;
+        showStatus(
+            "El formulario está temporalmente deshabilitado. Puedes escribirme a claudioalmagaleano@gmail.com.",
+            "error"
+        );
+    }
+
     formulario.addEventListener("submit", async function (event) {
         event.preventDefault();
 
-        const config = window.CONTACT_CONFIG;
-        if (!config || !config.supabaseUrl || !config.supabaseAnonKey) {
+        if (!isConfigured) {
             showStatus("El formulario de contacto todavía no está configurado.", "error");
             return;
         }

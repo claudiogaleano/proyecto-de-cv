@@ -12,7 +12,7 @@
 }
 body{
     font-family: 'Raleway', sans-serif;
-    background-image: url(/assets/imagen/circuito-electrico-de-fondo-verde-2erpec2.jpg);
+    background-image: url("../imagen/circuito-electrico-de-fondo-verde-2erpec2.jpg");
     background-size: cover;
 }
 
@@ -117,7 +117,7 @@ nav{
 }
 /** seccion hero */
 section#hero{
-    background-image: url(/assets/imagen/imagendesarrollo1.png);
+    background-image: url("../imagen/imagendesarrollo1.png");
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
@@ -251,7 +251,8 @@ div.tarj-exp h4{
 }
 
 /**--------------section experiencia*/
-section#experience div.contenedor {
+section#experience div.contenedor,
+section#education div.contenedor {
     display: flex;
     flex-wrap: wrap;
     flex-direction: column;
@@ -492,6 +493,30 @@ form{
     padding-bottom: 10px;
     padding-left: 10px;
     border-radius: 20px;
+}
+.contact-website{
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+#form-status{
+    min-height: 1.5em;
+    text-align: center;
+}
+#form-status[data-state="success"]{
+    color: #b7f7c5;
+}
+#form-status[data-state="error"]{
+    color: #ffd2d2;
+}
+#form-status[data-state="pending"]{
+    color: #fff3cd;
+}
+.contact-privacy{
+    font-size: 0.9rem;
+    text-align: center;
 }
 form div.fila{
     display: flex;

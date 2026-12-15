@@ -1,22 +1,80 @@
-document.getElementById("button-gracias").onclick = function(){
-    console.log("evento click");
-    document.getElementById("gracias").innerHTML = "Gracias"
+const graciasButton = document.getElementById("button-gracias");
+
+if (graciasButton) {
+    graciasButton.addEventListener("click", function () {
+        const gracias = document.getElementById("gracias");
+        if (gracias) {
+            gracias.textContent = "Gracias";
+        }
+    });
 }
 
-const formulario = document.querySelector('form')
+const formulario = document.getElementById("formulario");
 
-formulario.addEventListener('submit', (Event) => {
-    Event.preventDefault();
-    //console.log(formulario.querySelector('input'));
-    const formDatos = new FormData(formulario);
-    //console.log(formDatos);
-    //for(item of formDatos){
-    //    console.log(item)
-    //}
-    const Obj = Object.fromEntries(formDatos);
-    //console.log(Obj);
-    const Json = JSON.stringify(Obj);
-    console.log(Json);
-    formulario.reset(); 
-    console.log("Se envio el formulario!")
-})
+if (formulario) {
+    const formStatus = document.getElementById("form-status");
+    const submitButton = formulario.querySelector('button[type="submit"]');
+
+    function showStatus(message, state) {
+        formStatus.textContent = message;
+        formStatus.dataset.state = state;
+    }
+
+    formulario.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const config = window.CONTACT_CONFIG;
+        if (!config || !config.supabaseUrl || !config.supabaseAnonKey) {
+            showStatus("El formulario de contacto todavía no está configurado.", "error");
+            return;
+        }
+
+        submitButton.disabled = true;
+        showStatus("Enviando tu mensaje…", "pending");
+
+        try {
+            const response = await fetch(
+                `${config.supabaseUrl.replace(/\/+$/, "")}/functions/v1/contact`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        apikey: config.supabaseAnonKey,
+                        Authorization: `Bearer ${config.supabaseAnonKey}`
+                    },
+                    body: JSON.stringify(Object.fromEntries(new FormData(formulario)))
+                }
+            );
+
+            let result = {};
+            try {
+                result = await response.json();
+            } catch (error) {
+                if (response.ok) {
+                    throw new Error("El servidor devolvió una respuesta inválida.");
+                }
+            }
+
+            if (response.status === 502 && result.code === "stored_email_failed") {
+                formulario.reset();
+                showStatus(
+                    "Tu mensaje quedó guardado, pero no se pudo enviar el aviso por correo. Intenta contactarme directamente si es urgente.",
+                    "error"
+                );
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("No se pudo enviar el mensaje.");
+            }
+
+            formulario.reset();
+            showStatus("¡Gracias! Tu mensaje fue enviado correctamente.", "success");
+        } catch (error) {
+            console.error("No se pudo enviar el formulario de contacto.", error);
+            showStatus("No se pudo enviar tu mensaje. Inténtalo nuevamente más tarde.", "error");
+        } finally {
+            submitButton.disabled = false;
+        }
+    });
+}

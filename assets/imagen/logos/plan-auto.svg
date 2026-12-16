@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img">
+  <rect width="640" height="300" rx="24" fill="#f1f5f7"/>
+  <path d="M155 157h330l-30-63a25 25 0 0 0-23-15H213a25 25 0 0 0-23 15z" fill="none" stroke="#184c36" stroke-linejoin="round" stroke-width="12"/>
+  <path d="M128 157v62h50m284 0h50v-62H128z" fill="none" stroke="#184c36" stroke-linejoin="round" stroke-width="12"/>
+  <circle cx="206" cy="219" r="20" fill="#f1f5f7" stroke="#184c36" stroke-width="12"/>
+  <circle cx="435" cy="219" r="20" fill="#f1f5f7" stroke="#184c36" stroke-width="12"/>
+  <text x="320" y="275" fill="#184c36" font-family="Arial,sans-serif" font-size="34" font-weight="700" text-anchor="middle">PLAN AUTO S.A.</text>
+</svg>

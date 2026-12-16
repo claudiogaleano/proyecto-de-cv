@@ -1,3 +1,42 @@
+const menuToggle = document.getElementById("check");
+const primaryNavigation = document.getElementById("primary-nav");
+
+if (menuToggle && primaryNavigation) {
+    function updateMenuState() {
+        menuToggle.setAttribute("aria-expanded", String(menuToggle.checked));
+        menuToggle.setAttribute(
+            "aria-label",
+            menuToggle.checked ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+        );
+    }
+
+    menuToggle.addEventListener("change", updateMenuState);
+    primaryNavigation.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            menuToggle.checked = false;
+            updateMenuState();
+        });
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && menuToggle.checked) {
+            menuToggle.checked = false;
+            updateMenuState();
+            menuToggle.focus();
+        }
+    });
+
+    updateMenuState();
+}
+
+const printResumeButton = document.getElementById("print-resume");
+
+if (printResumeButton) {
+    printResumeButton.addEventListener("click", function () {
+        window.print();
+    });
+}
+
 const graciasButton = document.getElementById("button-gracias");
 
 if (graciasButton) {
@@ -8,6 +47,63 @@ if (graciasButton) {
         }
     });
 }
+
+const experienceCards = document.querySelectorAll(".experience-card");
+
+experienceCards.forEach(function (card) {
+    const front = card.querySelector(".experience-card__front");
+    const back = card.querySelector(".experience-card__back");
+    const toggleButtons = card.querySelectorAll(".experience-card__toggle");
+
+    function setActiveFace(showBack) {
+        front.setAttribute("aria-hidden", String(showBack));
+        back.setAttribute("aria-hidden", String(!showBack));
+        front.inert = showBack;
+        back.inert = !showBack;
+        toggleButtons.forEach(function (button) {
+            button.setAttribute("aria-expanded", String(showBack));
+        });
+    }
+
+    card.addEventListener("mouseenter", function () {
+        if (!card.classList.contains("is-showing-front")) {
+            setActiveFace(true);
+        }
+    });
+
+    card.addEventListener("mouseleave", function () {
+        card.classList.remove("is-showing-front");
+        setActiveFace(
+            card.classList.contains("is-flipped") || back.contains(document.activeElement)
+        );
+    });
+
+    card.addEventListener("focusin", function (event) {
+        if (back.contains(event.target)) {
+            card.classList.add("is-flipped");
+            setActiveFace(true);
+        }
+    });
+
+    card.addEventListener("click", function (event) {
+        const button = event.target instanceof Element
+            ? event.target.closest(".experience-card__toggle")
+            : null;
+
+        if (!button) {
+            return;
+        }
+
+        const showBack = front.contains(button);
+        card.classList.toggle("is-flipped", showBack);
+        card.classList.toggle("is-showing-front", !showBack);
+        setActiveFace(showBack);
+
+        const targetFace = showBack ? back : front;
+        const targetButton = targetFace.querySelector(".experience-card__toggle");
+        targetButton.focus();
+    });
+});
 
 const formulario = document.getElementById("formulario");
 

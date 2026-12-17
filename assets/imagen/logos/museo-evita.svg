@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img">
+  <rect width="640" height="300" rx="24" fill="#f7f3e8"/>
+  <path d="M56 42h528v216H56z" fill="none" stroke="#174c35" stroke-width="8"/>
+  <text x="320" y="146" fill="#174c35" font-family="Georgia,serif" font-size="54" font-weight="700" text-anchor="middle">MUSEO EVITA</text>
+  <text x="320" y="207" fill="#174c35" font-family="Arial,sans-serif" font-size="30" letter-spacing="8" text-anchor="middle">RESTAURANT</text>
+</svg>

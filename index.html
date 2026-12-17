@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Currículum de Claudio Galeano, especialista en soporte ERP y aplicaciones industriales, con experiencia en TiCom, SQL Server, Jira e integraciones.">
+    <meta name="theme-color" content="#104526">
     <link rel="icon" type="image/x-icon" href="assets/imagen/icons8-curriculum-16.png">
     <link rel="stylesheet" href="assets/estilos/styles.css"/>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,18 +14,18 @@
     <script src="https://kit.fontawesome.com/aa1306822e.js" crossorigin="anonymous"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
-    </head>
-    <title>Curriculo Vitae</title>
+    <title>Currículum de Claudio Galeano | Soporte ERP y aplicaciones</title>
 </head>
 <body>
-    <main>
+    <a class="skip-link" href="#hero">Saltar al contenido principal</a>
+    <main id="main-content">
         <header>
-            <nav>
-                <input type="checkbox" id="check">
+            <nav aria-label="Navegación principal">
+                <input type="checkbox" id="check" aria-label="Abrir menú de navegación" aria-controls="primary-nav">
                 <label for="check" class="bar-btn">
                     <i class="fa-solid fa-bars"></i>
                 </label>
-                <ul class="nav-bar">
+                <ul id="primary-nav" class="nav-bar">
                     <li class="nav-item"><a class="active" href="index.html">Inicio</a></li>
                     <li class="nav-item"><a href="#info">Información personal</a></li>
                     <li class="nav-item"><a href="#experience">Experiencia</a></li>
@@ -33,12 +35,13 @@
                 </ul>
             </nav>
         </header>
-        <section id="hero">
+        <section id="hero" tabindex="-1">
             <div id="box-hero" class="contenedor">
                 <h1 id="hero_title">Claudio Galeano</h1>
                 <h2 id="hero_subtitle">Especialista en soporte de ERP y aplicaciones | TiCom | SQL Server | Jira</h2>
-                <div class="botonhero">
-                    <a id="boton-link" href="https://www.linkedin.com/in/claudio-galeano-developer/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <div class="botonhero hero-actions">
+                    <a id="boton-link" class="hero-action" href="https://www.linkedin.com/in/claudio-galeano-developer/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <button id="print-resume" class="hero-action print-resume" type="button">Imprimir / Guardar PDF</button>
                 </div>
             </div>
         </section>
@@ -88,61 +91,136 @@
         <section id="experience">
             <div class="contenedor">
                 <h3 class="titulo" style="color: darkslategray;">Experiencia</h3>
-                <div class="row-exp">
-                    <div class="tarj-exp">
-                        <h4>ACON TIMBER</h4>
-                        <div class="sub-row-exp">
-                            <div class="col-exp"><span class="exp">Especialista en soporte de ERP y aplicaciones | TiCom</span></div>
-                            <div class="col-exp"><h6>Noviembre de 2023 - Actualidad</h6></div>
-                            <div class="col-exp"><span>Gobernador Virasoro, Corrientes, Argentina</span></div>
+                <div class="row-exp experience-grid">
+                    <article class="tarj-exp experience-card">
+                        <div class="experience-card__inner">
+                            <div class="experience-card__face experience-card__front">
+                                <img class="experience-card__logo" src="assets/imagen/logos/acon-timber.png" alt="Logo de ACON TIMBER" loading="lazy">
+                                <h4>ACON TIMBER</h4>
+                                <p class="experience-card__hint">Pasa el cursor o activa el botón para ver los detalles.</p>
+                                <button class="experience-card__toggle" type="button" aria-controls="acon-details" aria-expanded="false">Ver detalles</button>
+                            </div>
+                            <div class="experience-card__face experience-card__back" id="acon-details" aria-hidden="true" inert>
+                                <h4>ACON TIMBER</h4>
+                                <div class="sub-row-exp">
+                                    <div class="col-exp"><span class="exp">Especialista en soporte de ERP y aplicaciones | TiCom</span></div>
+                                    <div class="col-exp"><h6>Noviembre de 2023 - Actualidad</h6></div>
+                                    <div class="col-exp"><span>Gobernador Virasoro, Corrientes, Argentina</span></div>
+                                </div>
+                                <p class="parr-exp">Brindé soporte funcional y técnico de TiCom en producción, logística, inventario, ventas, despacho, báscula y facturación. Analicé incidentes y requisitos, gestioné solicitudes en Jira y consulté SQL Server. Colaboré en integraciones con plataformas de negocio e industriales; di soporte a terminales Zebra y DataWedge, lectura de códigos, impresión y etiquetado. También documenté procedimientos y runbooks, y capacité a usuarios.</p>
+                                <button class="experience-card__toggle" type="button" aria-controls="acon-details" aria-expanded="true">Volver al frente</button>
+                            </div>
                         </div>
-                        <div class="text-exp">
-                            <p class="parr-exp">Soporte funcional y técnico de TiCom para procesos de producción, logística, inventario, ventas, despacho, báscula y facturación. Análisis y resolución de incidentes, análisis funcional de procesos y requisitos, gestión de solicitudes en Jira y consultas con SQL Server.</p>
-                            <p class="parr-exp">Colaboración en integraciones con plataformas de negocio e industriales, y soporte a terminales Zebra, lectura de códigos, configuración de DataWedge, impresión y etiquetado. Elaboración de documentación técnica, artículos de base de conocimiento, procedimientos y runbooks, además de soporte y capacitación a usuarios.</p>
+                    </article>
+                    <article class="tarj-exp experience-card">
+                        <div class="experience-card__inner">
+                            <div class="experience-card__face experience-card__front">
+                                <img class="experience-card__logo" src="assets/imagen/logos/rosamonte.png" alt="Logo de Rosamonte" loading="lazy">
+                                <h4>Rosamonte</h4>
+                                <p class="experience-card__hint">Pasa el cursor o activa el botón para ver los detalles.</p>
+                                <button class="experience-card__toggle" type="button" aria-controls="rosamonte-details" aria-expanded="false">Ver detalles</button>
+                            </div>
+                            <div class="experience-card__face experience-card__back" id="rosamonte-details" aria-hidden="true" inert>
+                                <h4>Rosamonte</h4>
+                                <div class="sub-row-exp">
+                                    <div class="col-exp"><span class="exp">Operador</span></div>
+                                    <div class="col-exp"><h6>2019 - 2021</h6></div>
+                                </div>
+                                <button class="experience-card__toggle" type="button" aria-controls="rosamonte-details" aria-expanded="true">Volver al frente</button>
+                            </div>
                         </div>
-                    </div>
-                    <div class="tarj-exp">
-                        <h4>Rosamonte</h4>
-                        <div class="sub-row-exp">
-                            <div class="col-exp"><span class="exp">Operador</span></div>
-                            <div class="col-exp"><h6>2019 - 2021</h6></div>
+                    </article>
+                    <article class="tarj-exp experience-card">
+                        <div class="experience-card__inner">
+                            <div class="experience-card__face experience-card__front">
+                                <img class="experience-card__logo" src="assets/imagen/logos/ejercito-argentino.png" alt="Identificador institucional del Ejército Argentino" loading="lazy">
+                                <h4>Ejército — RIMTE 30</h4>
+                                <p class="experience-card__hint">Pasa el cursor o activa el botón para ver los detalles.</p>
+                                <button class="experience-card__toggle" type="button" aria-controls="rimte-details" aria-expanded="false">Ver detalles</button>
+                            </div>
+                            <div class="experience-card__face experience-card__back" id="rimte-details" aria-hidden="true" inert>
+                                <h4>Ejército — RIMTE 30</h4>
+                                <div class="sub-row-exp">
+                                    <div class="col-exp"><span>Apóstoles, Misiones</span></div>
+                                    <div class="col-exp"><h6>2016 - 2019</h6></div>
+                                </div>
+                                <button class="experience-card__toggle" type="button" aria-controls="rimte-details" aria-expanded="true">Volver al frente</button>
+                            </div>
                         </div>
-                    </div>
-                    <div class="tarj-exp">
-                        <h4>Ejército — RIMTE 30</h4>
-                        <div class="sub-row-exp">
-                            <div class="col-exp"><span>Apóstoles, Misiones</span></div>
-                            <div class="col-exp"><h6>2016 - 2019</h6></div>
+                    </article>
+                    <article class="tarj-exp experience-card">
+                        <div class="experience-card__inner">
+                            <div class="experience-card__face experience-card__front">
+                                <img class="experience-card__logo" src="assets/imagen/logos/museo-evita.svg" alt="Identificador visual de Museo Evita Restaurant; no es un logo oficial" loading="lazy">
+                                <h4>Museo Evita Restaurant</h4>
+                                <p class="experience-card__hint">Identificador visual no oficial. Pasa el cursor o activa el botón para ver los detalles.</p>
+                                <button class="experience-card__toggle" type="button" aria-controls="museo-evita-details" aria-expanded="false">Ver detalles</button>
+                            </div>
+                            <div class="experience-card__face experience-card__back" id="museo-evita-details" aria-hidden="true" inert>
+                                <h4>Museo Evita Restaurant</h4>
+                                <div class="sub-row-exp">
+                                    <div class="col-exp"><span class="exp">Cocinero</span></div>
+                                    <div class="col-exp"><h6>2015</h6></div>
+                                </div>
+                                <button class="experience-card__toggle" type="button" aria-controls="museo-evita-details" aria-expanded="true">Volver al frente</button>
+                            </div>
                         </div>
-                    </div>
-                    <div class="tarj-exp">
-                        <h4>Museo Evita Restaurant </h4>
-                        <div class="sub-row-exp">
-                            <div class="col-exp"><span class="exp">Cocinero</span></div>
-                            <div class="col-exp"><h6>2015</h6></div>
+                    </article>
+                    <article class="tarj-exp experience-card">
+                        <div class="experience-card__inner">
+                            <div class="experience-card__face experience-card__front">
+                                <img class="experience-card__logo" src="assets/imagen/logos/ejercito-argentino.png" alt="Identificador institucional del Ejército Argentino" loading="lazy">
+                                <h4>Ejército — XII Brigada de Monte</h4>
+                                <p class="experience-card__hint">Pasa el cursor o activa el botón para ver los detalles.</p>
+                                <button class="experience-card__toggle" type="button" aria-controls="brigada-details" aria-expanded="false">Ver detalles</button>
+                            </div>
+                            <div class="experience-card__face experience-card__back" id="brigada-details" aria-hidden="true" inert>
+                                <h4>Ejército — XII Brigada de Monte</h4>
+                                <div class="sub-row-exp">
+                                    <div class="col-exp"><span class="exp">“Gral. Manuel Obligado” (Br Mte XII)</span></div>
+                                    <div class="col-exp"><span>Posadas, Misiones</span></div>
+                                    <div class="col-exp"><h6>2014 - 2015</h6></div>
+                                </div>
+                                <button class="experience-card__toggle" type="button" aria-controls="brigada-details" aria-expanded="true">Volver al frente</button>
+                            </div>
                         </div>
-                    </div>
-                    <div class="tarj-exp">
-                        <h4>Ejército — XII Brigada de Monte “Gral. Manuel Obligado” (Br Mte XII)</h4>
-                        <div class="sub-row-exp">
-                            <div class="col-exp"><span>Posadas, Misiones</span></div>
-                            <div class="col-exp"><h6>2014 - 2015</h6></div>
+                    </article>
+                    <article class="tarj-exp experience-card">
+                        <div class="experience-card__inner">
+                            <div class="experience-card__face experience-card__front">
+                                <img class="experience-card__logo" src="assets/imagen/logos/plan-auto.svg" alt="Identificador visual de Plan Auto S.A.; no es un logo oficial" loading="lazy">
+                                <h4>Plan Auto S.A.</h4>
+                                <p class="experience-card__hint">Identificador visual no oficial. Pasa el cursor o activa el botón para ver los detalles.</p>
+                                <button class="experience-card__toggle" type="button" aria-controls="plan-auto-details" aria-expanded="false">Ver detalles</button>
+                            </div>
+                            <div class="experience-card__face experience-card__back" id="plan-auto-details" aria-hidden="true" inert>
+                                <h4>Plan Auto S.A.</h4>
+                                <div class="sub-row-exp">
+                                    <div class="col-exp"><span class="exp">Vendedor, asesor y conductor</span></div>
+                                    <div class="col-exp"><h6>2013</h6></div>
+                                </div>
+                                <button class="experience-card__toggle" type="button" aria-controls="plan-auto-details" aria-expanded="true">Volver al frente</button>
+                            </div>
                         </div>
-                    </div>
-                    <div class="tarj-exp">
-                        <h4>Plan Auto SA.</h4>
-                        <div class="sub-row-exp">
-                            <div class="col-exp"><span class="exp">Vendedor, Asesor y Conductor</span></div>
-                            <div class="col-exp"><h6>2013</h6></div>
+                    </article>
+                    <article class="tarj-exp experience-card">
+                        <div class="experience-card__inner">
+                            <div class="experience-card__face experience-card__front">
+                                <img class="experience-card__logo" src="assets/imagen/logos/ejercito-argentino.png" alt="Identificador institucional del Ejército Argentino" loading="lazy">
+                                <h4>Ejército / Colegio Militar de la Nación</h4>
+                                <p class="experience-card__hint">Pasa el cursor o activa el botón para ver los detalles.</p>
+                                <button class="experience-card__toggle" type="button" aria-controls="colegio-militar-details" aria-expanded="false">Ver detalles</button>
+                            </div>
+                            <div class="experience-card__face experience-card__back" id="colegio-militar-details" aria-hidden="true" inert>
+                                <h4>Ejército / Colegio Militar de la Nación</h4>
+                                <div class="sub-row-exp">
+                                    <div class="col-exp"><span>Buenos Aires, El Palomar</span></div>
+                                    <div class="col-exp"><h6>2008 - 2012</h6></div>
+                                </div>
+                                <button class="experience-card__toggle" type="button" aria-controls="colegio-militar-details" aria-expanded="true">Volver al frente</button>
+                            </div>
                         </div>
-                    </div>
-                    <div class="tarj-exp">
-                        <h4>Ejército / Colegio Militar de la Nación</h4>
-                        <div class="sub-row-exp">
-                            <div class="col-exp"><span>Buenos Aires, El Palomar</span></div>
-                            <div class="col-exp"><h6>2008 - 2012</h6></div>
-                        </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>

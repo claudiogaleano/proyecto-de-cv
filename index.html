@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -273,7 +274,8 @@
                         <div class="fila"><label for="mensaje">Mensaje</label><textarea id="mensaje" placeholder="Mensaje" name="mensaje" class="form-imput" maxlength="5000" required></textarea></div>
                         <div class="contact-website" aria-hidden="true"><label for="website">No completar este campo</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
                         <p class="contact-privacy" hidden>Al enviar, tu nombre, correo y mensaje se guardarán para poder responder a tu consulta.</p>
-                        <button type="submit" value="send">ENVIAR</button>
+                        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGyqZzT7_N7iMZQy" data-theme="auto"></div>
+<button type="submit" value="send">ENVIAR</button>
                         <p id="form-status" role="status" aria-live="polite"></p>
                     </form>
                 </div>

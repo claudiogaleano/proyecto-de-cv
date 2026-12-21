@@ -163,6 +163,22 @@ if (formulario) {
                 }
             }
 
+            if (response.status === 429) {
+                showStatus(
+                    "Alcanzaste el límite de 3 mensajes cada 15 minutos. Intentá nuevamente más tarde.",
+                    "error"
+                );
+                return;
+            }
+
+            if (response.status === 400) {
+                showStatus(
+                    "Revisá los campos y que el mensaje tenga al menos 10 caracteres.",
+                    "error"
+                );
+                return;
+            }
+
             if (response.status === 502 && result.code === "stored_email_failed") {
                 formulario.reset();
                 showStatus(
@@ -182,6 +198,13 @@ if (formulario) {
             console.error("No se pudo enviar el formulario de contacto.", error);
             showStatus("No se pudo enviar tu mensaje. Inténtalo nuevamente más tarde.", "error");
         } finally {
+            if (
+                window.turnstile &&
+                typeof window.turnstile.reset === "function"
+            ) {
+                window.turnstile.reset();
+            }
+
             submitButton.disabled = false;
         }
     });
